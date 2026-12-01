@@ -26,8 +26,8 @@ const createScene = function () {
     const kmPerUnit = 250;      
     const lookLimit = 0.8;        
     const startDistance = BABYLON.Vector3.Distance(startPosition, tonPosition) - horizon;
-    const shuttleStart = new BABYLON.Vector3(14, -3, -4); // NEW: off to the right and a little behind us
-    const shuttleDrift = 0.75;                             // NEW: the shuttle falls at 75% of our speed, so we leave it behind
+    const shuttleStart = new BABYLON.Vector3(14, -3, -4);
+    const shuttleDrift = 0.75;                            
 
     const head = new BABYLON.TransformNode("head", scene);
     head.position = startPosition.clone();
