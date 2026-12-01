@@ -18,14 +18,16 @@ const createScene = function () {
     // The numbers that control how the scene feels. Change these to tune it.
     const tonSize = 80;
     const tonPosition = new BABYLON.Vector3(0, 0, 400);
-    const horizon = tonSize / 2;                          // the black hole's edge (its radius)
-    const startPosition = new BABYLON.Vector3(0, 0, 0);   // where the astronaut starts
-    const driftSpeed = 1.2;       // how fast TON 618 drags the astronaut in (units per second)
-    const oxygenDrain = 0.5;      // how much oxygen is used per second (in %)
-    const oxygenBoost = 30;       // how much one oxygen canister refills (in %)
-    const kmPerUnit = 250;        // turns scene distance into a (scarier) number of kilometres
-    const lookLimit = 0.8;        // how far you can look up or down (stops you looking straight up or down inside a helmet)
+    const horizon = tonSize / 2;                         
+    const startPosition = new BABYLON.Vector3(0, 0, 0);   
+    const driftSpeed = 1.2;       
+    const oxygenDrain = 0.5;      
+    const oxygenBoost = 30;       
+    const kmPerUnit = 250;      
+    const lookLimit = 0.8;        
     const startDistance = BABYLON.Vector3.Distance(startPosition, tonPosition) - horizon;
+    const shuttleStart = new BABYLON.Vector3(14, -3, -4); // NEW: off to the right and a little behind us
+    const shuttleDrift = 0.75;                             // NEW: the shuttle falls at 75% of our speed, so we leave it behind
 
     const head = new BABYLON.TransformNode("head", scene);
     head.position = startPosition.clone();
@@ -33,9 +35,9 @@ const createScene = function () {
     // A UniversalCamera is a first-person camera. It starts facing straight ahead, towards TON 618.
     const camera = new BABYLON.UniversalCamera("camera", BABYLON.Vector3.Zero(), scene);
     camera.parent = head;
-    camera.minZ = 0.05;               // lets things right in front of the visor still be drawn
-    camera.fov = 0.9;                 // a slightly wide view, like looking through a big visor
-    camera.angularSensibility = 3000; // how slowly the view turns with the mouse (higher = slower)
+    camera.minZ = 0.05;     
+    camera.fov = 0.9;               
+    camera.angularSensibility = 3000; 
     camera.attachControl(canvas, true);
 
     // Remove the keyboard and scroll-wheel controls: you can look around, but not walk.
@@ -166,6 +168,60 @@ const createScene = function () {
     }
 
 
+    // NEW: THE SHUTTLE, copied exactly from Scene 2.
+    // It floats off to our right, nose pointing towards TON 618, being pulled in more slowly than us.
+
+    // Off-white shuttle panels
+    const shuttleMat = new BABYLON.StandardMaterial("shuttleMat", scene);
+    shuttleMat.diffuseColor = new BABYLON.Color3(0.85, 0.85, 0.85);
+    shuttleMat.specularColor = new BABYLON.Color3(0.1, 0.1, 0.1);
+
+    // Dark grey metal for the engines (the same as Scene 2)
+    const shuttleEngineMat = new BABYLON.StandardMaterial("shuttleEngineMat", scene);
+    shuttleEngineMat.diffuseColor = new BABYLON.Color3(0.35, 0.35, 0.38);
+
+    const shuttle = new BABYLON.TransformNode("shuttle", scene);
+
+    const fuselage = BABYLON.MeshBuilder.CreateCylinder("fuselage", { height: 10, diameter: 2 }, scene);
+    fuselage.rotation.z = Math.PI / 2;
+    fuselage.parent = shuttle;
+
+    const nose = BABYLON.MeshBuilder.CreateCylinder("nose", { height: 2, diameterTop: 0, diameterBottom: 2 }, scene);
+    nose.rotation.z = -Math.PI / 2;
+    nose.position.x = 6;
+    nose.parent = shuttle;
+
+    const wings = BABYLON.MeshBuilder.CreateBox("wings", { width: 4, height: 0.2, depth: 9 }, scene);
+    wings.position = new BABYLON.Vector3(-1.5, -0.6, 0);
+    wings.parent = shuttle;
+
+    const tailFin = BABYLON.MeshBuilder.CreateBox("tailFin", { width: 2.5, height: 2.5, depth: 0.2 }, scene);
+    tailFin.position = new BABYLON.Vector3(-4, 1.8, 0);
+    tailFin.rotation.z = 0.3;
+    tailFin.parent = shuttle;
+
+    const cargoBay = BABYLON.MeshBuilder.CreateBox("cargoBay", { width: 6, height: 0.3, depth: 1.4 }, scene);
+    cargoBay.position = new BABYLON.Vector3(0.5, 1, 0);
+    cargoBay.parent = shuttle;
+
+    // Paint the shuttle's panels off-white
+    shuttle.getChildMeshes().forEach(part => part.material = shuttleMat);
+
+    // Engines in dark metal
+    [new BABYLON.Vector3(-5.5, 0.4, 0.5), new BABYLON.Vector3(-5.5, 0.4, -0.5), new BABYLON.Vector3(-5.5, -0.3, 0)].forEach((position, index) => {
+        const engineNozzle = BABYLON.MeshBuilder.CreateCylinder("engine" + index, { height: 1, diameter: 0.7 }, scene);
+        engineNozzle.rotation.z = Math.PI / 2;
+        engineNozzle.position = position;
+        engineNozzle.material = shuttleEngineMat;
+        engineNozzle.parent = shuttle;
+    });
+
+    // Place it: off to the right, turned so its nose points towards TON 618, tilted slightly
+    shuttle.position = shuttleStart.clone();
+    shuttle.rotation = new BABYLON.Vector3(0.1, -Math.PI / 2 + 0.25, 0.1);
+    shuttle.scaling = new BABYLON.Vector3(1.6, 1.6, 1.6);
+
+
     // TON 618 (the same Gargantua-inspired look as Scenes 2 and 3)
     const tonTilt = new BABYLON.TransformNode("tonTilt", scene);
     tonTilt.position = tonPosition.clone();
@@ -280,10 +336,10 @@ const createScene = function () {
     glowLayer.addExcludedMesh(beam);
 
 
-    let audio = null;           // the browser's sound engine (created on POWER ON)
-    let masterVolume = null;    // one volume control that every sound passes through
-    let volumeSetting = 0.6;    // 0 = silent, 1 = full volume
-    const humOscillators = [];  // the two tones that make up the background hum
+    let audio = null;       
+    let masterVolume = null;  
+    let volumeSetting = 0.6;   
+    const humOscillators = []; 
 
     // Switches the sound engine on. Must be called from a click.
     function startAudio() {
@@ -356,15 +412,15 @@ const createScene = function () {
         const source = makeNoise(duration, false);
 
         const filter = audio.createBiquadFilter();
-        filter.type = "lowpass";      // muffled, like breathing inside a helmet
+        filter.type = "lowpass";   
         filter.frequency.value = 900;
 
         const gain = audio.createGain();
         gain.gain.setValueAtTime(0, now);
-        gain.gain.linearRampToValueAtTime(volume, now + duration * 0.38);        // breathe in
-        gain.gain.linearRampToValueAtTime(volume * 0.3, now + duration * 0.5);   // the pause in between
-        gain.gain.linearRampToValueAtTime(volume * 0.8, now + duration * 0.65);  // breathe out
-        gain.gain.linearRampToValueAtTime(0, now + duration);                    // fade away
+        gain.gain.linearRampToValueAtTime(volume, now + duration * 0.38);      
+        gain.gain.linearRampToValueAtTime(volume * 0.3, now + duration * 0.5);  
+        gain.gain.linearRampToValueAtTime(volume * 0.8, now + duration * 0.65); 
+        gain.gain.linearRampToValueAtTime(0, now + duration);                   
 
         source.connect(filter);
         filter.connect(gain);
@@ -376,7 +432,7 @@ const createScene = function () {
     // Being slightly apart makes them "beat", giving a slow, uneasy pulse.
     function startHum() {
         const filter = audio.createBiquadFilter();
-        filter.type = "lowpass";       // only let the deep sounds through
+        filter.type = "lowpass";       
         filter.frequency.value = 300;
 
         const gain = audio.createGain();
@@ -401,6 +457,7 @@ const createScene = function () {
         if (!audio) return;
         humOscillators.forEach((oscillator, i) => {
             const pitch = 55 - closeness * 25 + i * 0.7;
+            
             // Glide to the new pitch over half a second, rather than jumping
             oscillator.frequency.setTargetAtTime(pitch, audio.currentTime, 0.5);
         });
@@ -409,10 +466,10 @@ const createScene = function () {
     const ui = BABYLON.GUI.AdvancedDynamicTexture.CreateFullscreenUI("suitHUD", true, scene);
 
     // The HUD's colours and font
-    const hudColour = "#7fe3ff";                         // cool cyan, like a helmet display
-    const warnColour = "#ff5a4f";                        // red, for warnings
-    const panelColour = "rgba(10, 30, 45, 0.75)";        // dark, see-through panel background
-    const hoverColour = "rgba(127, 227, 255, 0.25)";     // lighter, for buttons under the mouse
+    const hudColour = "#7fe3ff";       
+    const warnColour = "#ff5a4f";                     
+    const panelColour = "rgba(10, 30, 45, 0.75)";     
+    const hoverColour = "rgba(127, 227, 255, 0.25)";    
     const hudFont = "Consolas, 'Courier New', monospace";
 
     // Shortcuts for lining things up
@@ -495,10 +552,10 @@ const createScene = function () {
         const centre = size / 2;
 
         const shade = paint.createRadialGradient(centre, centre, 150, centre, centre, 340);
-        shade.addColorStop(0, "rgba(4, 6, 10, 0)");       // clear in the middle
+        shade.addColorStop(0, "rgba(4, 6, 10, 0)");     
         shade.addColorStop(0.5, "rgba(4, 6, 10, 0.35)");
         shade.addColorStop(0.8, "rgba(4, 6, 10, 0.85)");
-        shade.addColorStop(1, "rgba(4, 6, 10, 1)");       // solid at the very corners
+        shade.addColorStop(1, "rgba(4, 6, 10, 1)");     
         paint.fillStyle = shade;
         paint.fillRect(0, 0, size, size);
 
@@ -513,12 +570,12 @@ const createScene = function () {
     }
 
     const helmetRim = new BABYLON.GUI.Image("helmetRim", drawHelmetRim());
-    helmetRim.stretch = BABYLON.GUI.Image.STRETCH_FILL; // stretch to fill the whole view
+    helmetRim.stretch = BABYLON.GUI.Image.STRETCH_FILL; 
     helmetRim.isPointerBlocker = false;
     ui.addControl(helmetRim);
 
 
-    // ----- THE HUD (hidden until the suit powers on) -----
+    // THE HUD (hidden until the suit powers on)
     const hud = new BABYLON.GUI.Rectangle("hud");
     hud.thickness = 0;
     hud.isPointerBlocker = false;
@@ -639,9 +696,9 @@ const createScene = function () {
         "UNKNOWN: ...the light here bends. Time feels... slower. Keep falling."
     ];
     let messageIndex = 0;
-    let commsBusy = false;      // true while a message is playing
-    let commsTarget = "";       // the full message being typed out
-    let commsShown = 0;         // how many letters are showing so far
+    let commsBusy = false;   
+    let commsTarget = "";      
+    let commsShown = 0;       
     let commsLastShown = 0;
     let commsHideTimer = 0;
 
@@ -728,8 +785,8 @@ const createScene = function () {
     });
     settingsStack.addControl(volumeSlider);
 
-    // Helper: a tick box with a label next to it.
-    //   onChange - what happens when it's ticked or unticked
+    
+    // onChange - what happens when it's ticked or unticked
     function makeCheckbox(name, label, startTicked, onChange) {
         const row = new BABYLON.GUI.StackPanel(name + "Row");
         row.isVertical = false;
@@ -837,11 +894,18 @@ const createScene = function () {
             if (piece.mesh.position.z > 26) placeDebris(piece.mesh, true);
         });
 
+        // NEW: the shuttle sways gently, like it does in Scene 2
+        shuttle.rotation.x = 0.1 + Math.sin(time * 0.15) * 0.05;
+        shuttle.rotation.z = 0.1 + Math.sin(time * 0.1) * 0.08;
+
         // Nothing else happens until the suit is powered on
         if (!suitOn) return;
 
         // TON 618 drags the astronaut (and so the camera) closer
         head.position.z += driftSpeed * delta;
+
+        // NEW: TON 618 pulls the shuttle in too, but more slowly, so we leave it behind
+        shuttle.position.z += driftSpeed * shuttleDrift * delta;
 
         // Distance to the event horizon, shown in kilometres
         const distance = BABYLON.Vector3.Distance(head.position, tonPosition) - horizon;
@@ -918,6 +982,7 @@ const createScene = function () {
         // (In Scene 5, this is where we fall through into the other side.)
         if (distance < 5) {
             head.position.copyFrom(startPosition);
+            shuttle.position.copyFrom(shuttleStart); // NEW: the shuttle goes back to its starting spot too
             noiseBurst(1.5, "bandpass", 1500, 0.3, true);
             setStatus("SIGNAL LOST: TELEMETRY RESET", warnColour);
         }
