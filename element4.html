@@ -17,12 +17,13 @@
     <div class="container content__inner">
       <p class="eyebrow">Element 04</p>
       <h1>Suit HUD</h1>
-      <p class="lead">The astronaut's suit interface: menus that <strong>respond to every press</strong>, with oxygen readouts and crackling comms.</p>
+      <p class="lead">Inside the astronaut's helmet: a display that <strong>responds to every press</strong>, oxygen running low, crackling comms, and a hum that deepens as TON 618 draws you in.</p>
 
-      <!-- The BabylonJS scene will be drawn inside this frame once it's built -->
+      <!-- The BabylonJS scene is drawn on this canvas -->
       <div class="scene-frame">
-        <p class="scene-placeholder">Scene in development</p>
+        <canvas id="renderCanvas" tabindex="0" aria-label="Interactive 3D scene: the view from inside an astronaut's helmet while drifting towards the black hole TON 618"></canvas>
       </div>
+      <p class="text-secondary small mt-2">Turn your sound on, then click POWER ON to start.</p>
 
       <!-- Two panels side by side on wide screens, stacked on phones -->
       <div class="row g-3 mt-4">
@@ -40,7 +41,10 @@
           <div class="info-card">
             <h2>Controls</h2>
             <ul class="checklist">
-              <li><strong>Mouse</strong> - use the suit menus</li>
+              <li><strong>POWER ON</strong> - start the suit</li>
+              <li><strong>TORCH / COMMS / BOOST O2</strong> - suit systems</li>
+              <li><strong>MENU</strong> - volume, visor tint and readouts</li>
+              <li><strong>Drag</strong> - look around</li>
             </ul>
           </div>
         </div>
@@ -56,8 +60,15 @@
     </div>
   </main>
 
-  <!-- Shared code (builds the menu), then Bootstrap's code (makes the menu work) -->
+  <!-- Our shared code (builds the menu), then Bootstrap's code (makes the menu work) -->
   <script src="script.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- BabylonJS: the 3D engine -->
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <!-- Babylon GUI: buttons, sliders, tick boxes and text drawn over the scene. Must load after Babylon -->
+  <script src="https://cdn.babylonjs.com/gui/babylon.gui.min.js"></script>
+  <!-- Our Scene 4 code. It must load last, because it uses both -->
+  <script src="scenes/scene4.js"></script>
 </body>
 </html>
