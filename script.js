@@ -86,16 +86,11 @@ backToTop.addEventListener("click", () => {
 });
 
 
-// 3. KEEP SCROLLING INSIDE THE SCENES
-// Over a BabylonJS scene, the scroll wheel should zoom the camera, not scroll the page.
-// The same goes for Space and the arrow keys once you've clicked into a scene.
-
 // Find every scene canvas on this page (there's one on each element page)
 document.querySelectorAll(".scene-frame canvas").forEach(sceneCanvas => {
 
   // Mouse wheel over the scene: stop the page scrolling.
   // Babylon still receives the wheel, so the camera zoom keeps working.
-  // "passive: false" is needed, or the browser won't let us stop the scroll.
   sceneCanvas.addEventListener("wheel", event => {
     event.preventDefault();
   }, { passive: false });
