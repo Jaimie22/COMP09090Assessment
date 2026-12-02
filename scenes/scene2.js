@@ -42,60 +42,6 @@ const createScene = function () {
         starCanvas.height = H;
         const paint = starCanvas.getContext("2d");
 
-
-        function drawPlanet(x, y, radius, lightColour, darkColour, hasRing) {
-            // The back half of the ring (drawn first, so the planet covers it)
-            if (hasRing) {
-                paint.strokeStyle = "rgba(220, 200, 170, 0.6)";
-                paint.lineWidth = radius * 0.12;
-                paint.beginPath();
-                paint.ellipse(x, y, radius * 2.1, radius * 0.5, -0.3, Math.PI, Math.PI * 2);
-                paint.stroke();
-            }
-
-            // The planet: bright where the light hits it, fading to dark on the far side
-            const shading = paint.createRadialGradient(x - radius * 0.4, y - radius * 0.4, radius * 0.1, x, y, radius);
-            shading.addColorStop(0, lightColour);
-            shading.addColorStop(1, darkColour);
-            paint.fillStyle = shading;
-            paint.beginPath();
-            paint.arc(x, y, radius, 0, Math.PI * 2);
-            paint.fill();
-
-            // The front half of the ring (drawn last, so it passes in front of the planet)
-            if (hasRing) {
-                paint.beginPath();
-                paint.ellipse(x, y, radius * 2.1, radius * 0.5, -0.3, 0, Math.PI);
-                paint.stroke();
-            }
-        }
-
-        function drawGalaxy(x, y, size, angle) {
-            paint.save();                // remember the normal drawing settings
-            paint.translate(x, y);       // move to where the galaxy goes
-            paint.rotate(angle);         // tilt it
-            paint.scale(1, 0.35);        // squash it into an oval
-            const glow = paint.createRadialGradient(0, 0, 0, 0, 0, size);
-            glow.addColorStop(0, "rgba(255, 240, 220, 0.9)");  
-            glow.addColorStop(0.2, "rgba(200, 180, 255, 0.35)"); 
-            glow.addColorStop(1, "rgba(0, 0, 0, 0)");         
-            paint.fillStyle = glow;
-            paint.beginPath();
-            paint.arc(0, 0, size, 0, Math.PI * 2);
-            paint.fill();
-            paint.restore();         
-        }
-
-        // --- Helper: a bright star with a soft coloured glow ---
-        function drawBrightStar(x, y, radius, glowColour) {
-            const glow = paint.createRadialGradient(x, y, 0, x, y, radius);
-            glow.addColorStop(0, "rgba(255, 255, 255, 1)");
-            glow.addColorStop(0.15, glowColour);
-            glow.addColorStop(1, "rgba(0, 0, 0, 0)");
-            paint.fillStyle = glow;
-            paint.fillRect(x - radius, y - radius, radius * 2, radius * 2);
-        }
-
         // 1) Deep black background
         paint.fillStyle = "#000003";
         paint.fillRect(0, 0, W, H);
@@ -127,29 +73,6 @@ const createScene = function () {
             paint.fillStyle = `rgba(255, 255, 255, ${brightness})`;
             paint.fillRect(x, y, size, size);
         }
-
-        // 4) A handful of bright stars with coloured glows
-        const glowColours = ["rgba(150, 180, 255, 0.5)", "rgba(255, 200, 150, 0.5)", "rgba(255, 255, 255, 0.4)"];
-        for (let i = 0; i < 25; i++) {
-            drawBrightStar(Math.random() * W, H * 0.15 + Math.random() * H * 0.7, 15 + Math.random() * 25, glowColours[i % 3]);
-        }
-
-        // 5) Distant galaxies
-        drawGalaxy(W * 0.15, H * 0.35, 180, 0.6);
-        drawGalaxy(W * 0.62, H * 0.64, 120, -0.4);
-        drawGalaxy(W * 0.86, H * 0.3, 90, 1.1);
-
-        // 6) A distant star system: a big glowing star with tiny planets around it
-        drawBrightStar(W * 0.44, H * 0.4, 70, "rgba(255, 220, 160, 0.6)");
-        drawPlanet(W * 0.44 + 60, H * 0.4 + 10, 5, "#aaaaaa", "#111111", false);
-        drawPlanet(W * 0.44 - 90, H * 0.4 - 15, 7, "#c9a27a", "#140a02", false);
-        drawPlanet(W * 0.44 + 130, H * 0.4 - 25, 4, "#88aacc", "#050a14", false);
-
-        // 7) Planets
-        drawPlanet(W * 0.3, H * 0.55, 140, "#c98a5b", "#2a1408", true);               // ringed gas giant
-        drawPlanet(W * 0.3 + 260, H * 0.55 - 120, 28, "#d9d9d9", "#222222", false);   // its moon
-        drawPlanet(W * 0.72, H * 0.42, 80, "#6fa8dc", "#06142a", false);               // icy blue planet
-        drawPlanet(W * 0.93, H * 0.6, 50, "#a3c47a", "#0d1a05", false);                // small green world
 
         // Turn the drawing into an image address that Babylon can load
         return starCanvas.toDataURL();
@@ -193,7 +116,6 @@ const createScene = function () {
     // (d) The shoulder torch is created further down, once the astronaut exists.
     // (e) The glow effect is created in the TON 618 section.
 
-
     // White spacesuit fabric
     const suitMat = new BABYLON.StandardMaterial("suitMat", scene);
     suitMat.diffuseColor = new BABYLON.Color3(0.9, 0.9, 0.92);
@@ -213,11 +135,6 @@ const createScene = function () {
     const shuttleMat = new BABYLON.StandardMaterial("shuttleMat", scene);
     shuttleMat.diffuseColor = new BABYLON.Color3(0.85, 0.85, 0.85);
     shuttleMat.specularColor = new BABYLON.Color3(0.1, 0.1, 0.1);
-
-    // Pale grey moon rock, a little lighter so the moon stands out against space
-    const moonMat = new BABYLON.StandardMaterial("moonMat", scene);
-    moonMat.diffuseColor = new BABYLON.Color3(0.5, 0.48, 0.46);
-    moonMat.specularColor = new BABYLON.Color3(0.03, 0.03, 0.03);
 
     const astronaut = new BABYLON.TransformNode("astronaut", scene);
 
@@ -351,73 +268,6 @@ const createScene = function () {
     shuttle.rotation = new BABYLON.Vector3(0, 0.2, 0.15);
     shuttle.scaling = new BABYLON.Vector3(1.6, 1.6, 1.6);
 
-
-    //this creates the moon's height map, which is a black-and-white image that tells Babylon how to reshape the moon's surface.
-    function drawHeightMap() {
-        const W = 512;
-        const H = 256;
-        const mapCanvas = document.createElement("canvas");
-        mapCanvas.width = W;
-        mapCanvas.height = H;
-        const paint = mapCanvas.getContext("2d");
-
-        // Start with mid-grey: the moon's normal surface height
-        paint.fillStyle = "rgb(110, 110, 110)";
-        paint.fillRect(0, 0, W, H);
-
-        // Hills: soft white patches raise the surface.
-        // Drawn three times (left, middle, right) so they join up where the map wraps around.
-        for (let i = 0; i < 40; i++) {
-            const x = Math.random() * W;
-            const y = Math.random() * H;
-            const radius = 15 + Math.random() * 40;
-            [-W, 0, W].forEach(offset => {
-                const hill = paint.createRadialGradient(x + offset, y, 0, x + offset, y, radius);
-                hill.addColorStop(0, "rgba(255, 255, 255, 0.2)");
-                hill.addColorStop(1, "rgba(255, 255, 255, 0)");
-                paint.fillStyle = hill;
-                paint.fillRect(x + offset - radius, y - radius, radius * 2, radius * 2);
-            });
-        }
-
-        // Craters: a dark centre that dips down, with a soft bright ring around it that rises up
-        for (let i = 0; i < 25; i++) {
-            const x = Math.random() * W;
-            const y = H * 0.15 + Math.random() * H * 0.7; // keep craters away from the poles
-            const radius = 6 + Math.random() * 22;
-            [-W, 0, W].forEach(offset => {
-                const cx = x + offset;
-
-                // The dip
-                const pit = paint.createRadialGradient(cx, y, 0, cx, y, radius);
-                pit.addColorStop(0, "rgba(0, 0, 0, 0.6)");
-                pit.addColorStop(1, "rgba(0, 0, 0, 0)");
-                paint.fillStyle = pit;
-                paint.fillRect(cx - radius, y - radius, radius * 2, radius * 2);
-
-                // The raised rim
-                const rim = paint.createRadialGradient(cx, y, radius * 0.7, cx, y, radius * 1.3);
-                rim.addColorStop(0, "rgba(255, 255, 255, 0)");
-                rim.addColorStop(0.5, "rgba(255, 255, 255, 0.35)");
-                rim.addColorStop(1, "rgba(255, 255, 255, 0)");
-                paint.fillStyle = rim;
-                paint.fillRect(cx - radius * 1.3, y - radius * 1.3, radius * 2.6, radius * 2.6);
-            });
-        }
-
-        return mapCanvas.toDataURL();
-    }
-
-    // The moon starts as a smooth, detailed sphere. "updatable" lets the height map reshape it.
-    const moonSize = 36;
-    const moon = BABYLON.MeshBuilder.CreateSphere("moon", { diameter: moonSize, segments: 96, updatable: true }, scene);
-    moon.position = new BABYLON.Vector3(28, -16, 35); // off to the right, below and beyond the astronaut
-    moon.material = moonMat;
-
-    // Apply the height map: each point on the moon is pushed outwards
-    // by 0 (black on the map) up to 2.5 units (white on the map).
-    // LATER: replace drawHeightMap() with a file path, e.g. "assets/textures/heightmap.png"
-    moon.applyDisplacementMap(drawHeightMap(), 0, 2.5);
 
     //This is creating TON 618, the supermassive black hole at the centre of a distant galaxy. It has a glowing disk of gas and dust around it, and a bright ring of light caused by gravitational lensing.
     // Its look is inspired by Gargantua, the black hole in the film Interstellar.
@@ -611,14 +461,6 @@ const createScene = function () {
 
     // Builds one swirl of infalling matter. Written once as a function, then used twice:
     // for the flat disk, and for the upright event horizon ring.
-    //   name        - a name for it
-    //   parent      - what it's attached to (so it sits in that object's plane)
-    //   count       - how many specks
-    //   outerRadius - how far out the specks start
-    //   upright     - false = lying flat like the disk, true = standing up like the ring
-    //   direction   - which way it swirls: 1 or -1 (chosen to match its ring's spin)
-    //   colour      - the colour the specks glow
-    //   size        - how big each speck is
     function createInfallingMatter(name, parent, count, outerRadius, upright, direction, colour, size) {
 
         // A glowing material in this swirl's colour
@@ -705,7 +547,7 @@ const createScene = function () {
     // Warm gold matter spiralling in across the wide, flat disk...
     const diskMatter = createInfallingMatter("diskMatter", tonTilt, 1500, tonSize * 2, false, -1, new BABYLON.Color3(1, 0.82, 0.55), 0.9);
 
-    // ...and white-hot matter around the upright ring, always facing the camera like the ring itself
+    // white-hot matter around the upright ring, always facing the camera like the ring itself
     const ringMatter = createInfallingMatter("ringMatter", lensingHolder, 400, tonSize * 0.75, true, 1, new BABYLON.Color3(1, 0.97, 0.9), 0.9);
 
     // (e) GLOW EFFECT: makes anything that glows by itself (the disk, ring, specks and torch lens)
@@ -733,9 +575,6 @@ const createScene = function () {
 
         // The shuttle sways gently, drifting but staying behind the astronaut
         shuttle.rotation.y = 0.2 + Math.sin(time * 0.1) * 0.1;
-
-        // The moon turns very slowly
-        moon.rotation.y += 0.01 * delta;
 
         // TON 618's disk and ring turn slowly and majestically
         disk.rotation.y += 0.05 * delta;

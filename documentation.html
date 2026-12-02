@@ -20,15 +20,12 @@
 
         <p class="eyebrow">Documentation</p>
         <h1>Element 5 · Event Horizon</h1>
-        <p class="lead">
-            How the final scene was designed, built and connected: an astronaut falls into TON 618,
-            crosses the event horizon, and finds a door on the other side.
-        </p>
+        <p class="lead">[The documentation for Scene 5. I give an overview of the scene and its components, code snippets, and explanations. Plus the textual description of events.]</p>
 
-        <!-- data-bs-theme="dark" switches Bootstrap's accordion to light text, to suit the site's dark background -->
+        <!-- data-bs-theme="dark" gives the accordion light text on the dark background -->
         <div class="accordion mt-4" id="docsAccordion" data-bs-theme="dark">
 
-            <!-- ===================== 1. OVERVIEW ===================== -->
+            <!-- 1. OVERVIEW -->
             <div class="accordion-item">
                 <h2 class="accordion-header">
                     <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#overview" aria-expanded="true" aria-controls="overview">
@@ -37,68 +34,42 @@
                 </h2>
                 <div id="overview" class="accordion-collapse collapse show" data-bs-parent="#docsAccordion">
                     <div class="accordion-body">
-                        <p>
-                            My project follows one astronaut from greybox to finished game, across five elements.
-                            Element 5 is the ending: <strong>two connected scenes</strong> that tell the last part of the story.
-                        </p>
-                        <ul>
-                            <li><strong>Scene A · The Fall:</strong> the astronaut drifts past the shuttle and through debris towards <a href="https://en.wikipedia.org/wiki/TON_618" target="_blank" rel="noopener">TON 618</a>. Time slows down, the light turns red, and his body is stretched by gravity.</li>
-                            <li><strong>Scene B · The Other Side:</strong> total darkness, and a black door with light around its edges. He has 30 seconds to explore before gravity drags him to the door. It opens, the light floods out, and the story ends.</li>
-                        </ul>
-
-                        <h3 class="h5 mt-4">Brief checklist</h3>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-striped align-middle">
-                                <thead>
-                                    <tr><th>Requirement</th><th>Where it's met</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>Two scenes</td><td>Scene A (the fall) and Scene B (the other side), built as two separate <code>BABYLON.Scene</code>s on one engine</td></tr>
-                                    <tr><td>Switching from the GUI</td><td><strong>CROSS THE HORIZON</strong> (A → B) and <strong>FALL AGAIN</strong> (B → A). <strong>OPEN THE DOOR</strong> also triggers the ending from the GUI</td></tr>
-                                    <tr><td>Switching from scene events</td><td>Reaching the event horizon switches A → B automatically. In B, the 30-second timer and reaching the door both trigger events</td></tr>
-                                    <tr><td>Creativity</td><td>Original story ending, a custom lensing shader, time dilation, spaghettification, and audio made entirely in code</td></tr>
-                                    <tr><td>Builds on Elements 1–4</td><td>The same astronaut and shuttle as Scene 2, the same TON 618 as Scenes 2–4, the jetpack controls from Scene 3, and the HUD style from Scene 4</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
+                        <!-- Around 100 words. What's the idea behind the project? What happens in Scene 5? -->
+                        <p>[My project is about exploring the concept of a black hole and its event horizon. What would happen if falling in, and survivng was possible?. Scene 5 is my original, potentially never been explored scenario.</p>
+                        <p>[In scene 5, I pose that on the other side of a black hole, what if time is a place? not in any dimension? This is what I tried to create.]</p>
                     </div>
                 </div>
             </div>
 
-            <!-- ===================== 2. SCENE BREAKDOWN ===================== -->
+            <!-- 2. HOW IT WORKS -->
             <div class="accordion-item">
                 <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#breakdown" aria-expanded="false" aria-controls="breakdown">
-                        2 · Scene breakdown
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how" aria-expanded="false" aria-controls="how">
+                        2 · How it works
                     </button>
                 </h2>
-                <div id="breakdown" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
+                <div id="how" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
                     <div class="accordion-body">
+                        <!-- Around 150 words. Describe each scene, then how you move between them. -->
+                        <h3 class="h5">Scene A</h3>
+                        <p>[In Scene A, and after experiencing the intial previous 4 elements, the player is introduced very closely to TON-618, and its event horizon. They are slowly drawn into the gravitational pull. A lensing effect is applied to simulate the warping of space-time.
+                          (Code is available in section 3). When they are essentially falling in, a flash of light appears, simulating a transition of sorts.]</p>
 
-                        <h3 class="h5">Scene A · The Fall</h3>
-                        <ol>
-                            <li><strong>Start screen.</strong> "FINAL APPROACH" and a <strong>BEGIN THE FALL</strong> button. Browsers only allow sound after a click, so this button also starts the audio.</li>
-                            <li><strong>The fall.</strong> A third-person camera follows the astronaut. He overtakes the shuttle (it falls more slowly) and debris tumbles past. Gravity gets stronger, so he falls faster and faster.</li>
-                            <li><strong>The HUD.</strong> A mission clock, a "time rate" readout, the distance to the event horizon, and COMMS messages from Mission Control.</li>
-                            <li><strong>Getting closer.</strong> The clock slows (time dilation), the screen turns red (redshift), colours split at the edges, the hum deepens, and the breathing stretches out.</li>
-                            <li><strong>The last moments.</strong> He tips head-first, starts to panic, and stretches towards the black hole (spaghettification).</li>
-                            <li><strong>The crossing.</strong> Reaching the horizon <em>or</em> pressing CROSS THE HORIZON: the signal is lost, the sound fades out, the screen whites out, and Scene B begins.</li>
-                        </ol>
+                        <h3 class="h5 mt-3">Scene B</h3>
+                        <p>[In scene B, the player has landed inside, or on the other side of the black hole. Nothing is visible, or visibly occurring. In the near distance, the player will see a door surrounded by light, to which, after 30 seconds, the player is forced to
+                          go through it. Then questions are posed.]</p>
 
-                        <h3 class="h5 mt-4">Scene B · The Other Side</h3>
-                        <ol>
-                            <li><strong>Arrival.</strong> The white fades into pure black. The hum is gone; a soft chord swells in. The HUD reads "NO SIGNAL · NO STARS · NO TIME".</li>
-                            <li><strong>30 seconds of freedom.</strong> The player flies with the jetpack (W/S, A/D, Space/Shift) and can use the torch (L). A countdown shows "GRAVITY RETURNS IN", ticking for the last five seconds. Heavy breathing builds.</li>
-                            <li><strong>The pull.</strong> At zero, gravity returns. The controls cut out and the astronaut is dragged, flailing, towards the door.</li>
-                            <li><strong>The door.</strong> Close enough (or pressing OPEN THE DOOR), it swings open with a deep groan. The light grows brighter and he pants.</li>
-                            <li><strong>The flash.</strong> One last gasp, a white flash, then silence.</li>
-                            <li><strong>The End.</strong> The closing lines fade in one at a time, then <strong>FALL AGAIN</strong> takes the player back to the start of Scene A.</li>
-                        </ol>
+                        <h3 class="h5 mt-3">Switching between scenes</h3>
+                        <ul>
+                            <li><strong>From the GUI:</strong> [During scene 5, there is two buttons the player can interact with. Comms, and Cross the Horizon.]</li>
+                            <li><strong>From an event:</strong> [When Comms is pressed, the player will see a series of messages or an interface related to communication.
+                              When the player presses the "Cross the Horizon" button, they will be transported to the next scene advancing the fall instantly.]</li>
+                        </ul>
                     </div>
                 </div>
             </div>
 
-            <!-- ===================== 3. CODE EXPLAINED ===================== -->
+            <!-- 3. CODE EXPLAINED -->
             <div class="accordion-item">
                 <h2 class="accordion-header">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#code" aria-expanded="false" aria-controls="code">
@@ -107,430 +78,145 @@
                 </h2>
                 <div id="code" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
                     <div class="accordion-body">
+                        <!-- Pick 3 or 4 snippets. Paste 5–10 lines of your code into each <code> box. -->
+                        <!-- IMPORTANT: inside the code boxes, write < as &lt;  and > as &gt;  and & as &amp; -->
 
-                        <h3 class="h5">a) Switching between two scenes</h3>
-                        <p>
-                            Both scenes are built once, at the start, on the same engine. Only the <em>active</em> scene is drawn.
-                            When switching, the old scene stops listening to the mouse and keyboard, and the new one starts.
-                            Each scene gets a "callback": a function it calls when it wants to hand over to the other.
-                        </p>
-<pre class="code-snippet"><code>function activate(next, previous) {
+                        <h3 class="h5">[The Lensing Shader]</h3>
+<pre class="code-snippet"><code>[    // The lensing shader, applied to the camera's picture every frame
+    const lensing = new BABYLON.PostProcess("lensing", "lensing", ["centre", "radius", "aspect", "strength"], null, 1.0, camera);
+    const lensCentre = new BABYLON.Vector2(0.5, 0.5);
+    let lensRadius = 0;
+    let lensStrength = 0.8;
+    lensing.onApply = effect => {
+        effect.setFloat2("centre", lensCentre.x, lensCentre.y);
+        effect.setFloat("radius", lensRadius);
+        effect.setFloat("aspect", engine.getAspectRatio(camera));
+        effect.setFloat("strength", lensStrength);
+    };
+
+    // Works out where TON 618 is on the screen and how big it looks, for the lensing shader
+    function updateLensing() {
+        const width = engine.getRenderWidth();
+        const height = engine.getRenderHeight();
+
+        // If TON 618 is behind us, switch the lensing off
+        const towardsTON = tonPosition.subtract(camera.globalPosition);
+        const lookingDirection = camera.getDirection(BABYLON.Axis.Z);
+        if (BABYLON.Vector3.Dot(towardsTON, lookingDirection) <= 0) {
+            lensStrength = 0;
+            return;
+        }
+
+        // Turn TON 618's 3D position into a 2D spot on the screen
+        const onScreen = BABYLON.Vector3.Project(tonPosition, BABYLON.Matrix.IdentityReadOnly, scene.getTransformMatrix(), camera.viewport.toGlobal(width, height));
+        lensCentre.set(onScreen.x / width, 1 - onScreen.y / height);
+
+        // How big its edge looks: its real size divided by distance, compared with how much the camera can see
+        const distance = towardsTON.length();
+        lensRadius = (horizon / distance) / (2 * Math.tan(camera.fov / 2));
+        lensStrength = 0.8;
+    }]</code></pre>
+                        <p>[What does this code do, and why did I need it? I felt it necessary, as I wanted to create the visualisation of space and time warping around the black hole.
+                          when the player shakes the camera around, they will see distortion effects, specifically around the black hole itself.]</p>
+
+                        <h3 class="h5 mt-4">[Time Dilation and Spaghettification]</h3>
+<pre class="code-snippet"><code>[        // Gravity tips the astronaut over head-first, and he starts to panic
+        player.rotation.x = 0.3 + 0.9 * closeness;
+        player.rotation.z = Math.sin(time * 0.3) * 0.1;
+        poseAstronaut(astronaut, time, closeness * closeness);
+
+        // SPAGHETTIFICATION. Right at the end, gravity pulls harder on his head than his feet,
+        // stretching him long and thin towards the black hole.
+        const stretch = Math.pow(closeness, 4);
+        player.scaling.set(1 - 0.35 * stretch, 1 + 1.5 * stretch, 1 - 0.35 * stretch);
+
+        // TIME DILATION: the closer we get, the slower our clock runs compared with the outside universe.
+        // At the horizon it almost stops. (During the crossing it stops completely.)
+        const timeRate = crossing ? 0 : 1 - 0.95 * closeness * closeness;
+        missionTime += delta * timeRate;
+        clockText.text = formatClock(missionTime);
+        timeRateText.text = "TIME RATE " + Math.round(timeRate * 100) + "%";
+        timeRateText.color = timeRate < 0.5 ? warnColour : hudColour;
+
+        distanceText.text = Math.max(0, Math.round(distance * kmPerUnit)).toLocaleString() + " km";
+
+        // The world reacts: redder light, colours splitting apart, a deeper hum
+        redshift.alpha = closeness * closeness * 0.25;
+        pipeline.chromaticAberration.aberrationAmount = closeness * closeness * 60;
+        setHumPitch(55 * (0.5 + 0.5 * timeRate));]</code></pre>
+                        <p>[The time dilation and spaghettification effects are simulated by adjusting the astronaut's rotation, scaling, and the game's time rate based on their proximity to the black hole.
+                          The theory that currently circulates, is that when an object crosses the event horizon of a black hole, it experiences extreme tidal forces that stretch it into a long, thin shape, a process known as spaghettification. At the same time, time dilation occurs, causing time to pass more slowly for the object compared to an outside observer.]</p>
+
+                        <h3 class="h5 mt-4">[Scene Activation]</h3>
+<pre class="code-snippet"><code>[function activate(next, previous) {
     if (previous) {
-        previous.scene.detachControl();   // stop listening to the mouse and keyboard
+        previous.scene.detachControl();
         previous.camera.detachControl();
     }
     next.scene.attachControl();
     next.camera.attachControl(canvas, true);
     activeScene = next.scene;
-    next.enter();                         // reset the scene and fade it in
-}
+    next.enter();
+}]</code></pre>
+                        <p>[What does this code do, and why did you need it? So, this may appear a simple function, but it's crucial for managing the transition between different scenes in the game.
+                          What makes this unique is that it ensures a smooth and seamless transition between scenes, as both are running at the same time. this helps maintain the game's immersion and prevent any disruption to the player's experience.]</p>
 
-const fall = createFallScene(() =&gt; activate(beyond, fall));
-const beyond = createDoorScene(() =&gt; activate(fall, beyond));
-
-engine.runRenderLoop(() =&gt; {
-    activeScene.render();                 // only draw the scene in use
-});</code></pre>
-                        <p class="small">Reference: <a href="https://doc.babylonjs.com/features/featuresDeepDive/scene/multiScenes" target="_blank" rel="noopener">Babylon.js: Using Multiple Scenes</a></p>
-
-                        <h3 class="h5 mt-4">b) Two ways to switch: GUI and event</h3>
-                        <p>
-                            Both routes call the same function, <code>beginCrossing()</code>, so the crossing always looks and sounds the same.
-                            It also has a guard (<code>if (crossing) return;</code>) so it can't run twice.
-                        </p>
-<pre class="code-snippet"><code>// GUI: the player presses the button
-buttonBar.addControl(makeButton("crossButton", "CROSS THE HORIZON", "210px", () =&gt; {
-    beginCrossing();
-}));
-
-// EVENT: checked every frame, the astronaut reaches the horizon
-if (distance &lt; 3) {
-    beginCrossing();
-}
-
-// Either way: fade to white, THEN switch scenes
-fader.fadeTo("#ffffff", 1, 2, () =&gt; onCross());</code></pre>
-                        <p class="small">Reference: <a href="https://doc.babylonjs.com/features/featuresDeepDive/gui/gui" target="_blank" rel="noopener">Babylon.js: The Babylon GUI</a> (buttons, text and full-screen interfaces)</p>
-
-                        <h3 class="h5 mt-4">c) Time dilation</h3>
-                        <p>
-                            "Closeness" goes from 0 (the start) to 1 (the horizon). Squaring it keeps the effect gentle at first,
-                            then makes it rush in at the end. The mission clock only moves forward by <code>delta × timeRate</code>,
-                            so near the horizon it almost stops.
-                        </p>
-<pre class="code-snippet"><code>const closeness = BABYLON.Scalar.Clamp(1 - distance / startDistance, 0, 1);
-
-const timeRate = crossing ? 0 : 1 - 0.95 * closeness * closeness;
-missionTime += delta * timeRate;
-
-redshift.alpha = closeness * closeness * 0.25;                      // redder light
-pipeline.chromaticAberration.aberrationAmount = closeness * closeness * 60;
-setHumPitch(55 * (0.5 + 0.5 * timeRate));                          // deeper hum</code></pre>
-                        <p class="small">Reference: <a href="https://doc.babylonjs.com/features/featuresDeepDive/postProcesses/defaultRenderingPipeline" target="_blank" rel="noopener">Babylon.js: Using the Default Rendering Pipeline</a> (bloom, grain, chromatic aberration)</p>
-
-                        <h3 class="h5 mt-4">d) The gravitational lensing shader</h3>
-                        <p>
-                            This is a post-process: a small program that runs on the graphics card for <em>every pixel</em> of the finished picture.
-                            Pixels near TON 618 show what's slightly closer to its centre instead, so the stars behind it look bent around it.
-                            The bend is divided by the distance, so it's strongest at the edge and fades out, just like gravity.
-                        </p>
-<pre class="code-snippet"><code>float bentDist = max(dist - strength * radius * radius / dist, 0.0);
-vec2 bentOffset = offset / dist * bentDist;
-gl_FragColor = texture2D(textureSampler, centre + bentOffset);</code></pre>
-                        <p>
-                            The shader needs to know where TON 618 is <em>on the screen</em>. Every frame,
-                            <code>Vector3.Project</code> turns its 3D position into a 2D screen position. Its on-screen size is its real size
-                            divided by its distance, compared with how much the camera can see (its field of view).
-                        </p>
-<pre class="code-snippet"><code>const onScreen = BABYLON.Vector3.Project(tonPosition, BABYLON.Matrix.IdentityReadOnly,
-    scene.getTransformMatrix(), camera.viewport.toGlobal(width, height));
-lensCentre.set(onScreen.x / width, 1 - onScreen.y / height);
-lensRadius = (horizon / distance) / (2 * Math.tan(camera.fov / 2));</code></pre>
-                        <p class="small">
-                            References:
-                            <a href="https://doc.babylonjs.com/features/featuresDeepDive/postProcesses/usePostProcesses" target="_blank" rel="noopener">Babylon.js: How to Use Post Processes</a> ·
-                            <a href="https://www.babylonjs.com/Demos/Lens/source/" target="_blank" rel="noopener">Babylon.js Lens demo</a> ·
-                            <a href="https://www.babylonjs.com/Demos/CustomShader/source/" target="_blank" rel="noopener">Babylon.js Custom Shader demo</a> (storing GLSL in <code>Effect.ShadersStore</code>)
-                        </p>
-
-                        <h3 class="h5 mt-4">e) Spaghettification</h3>
-                        <p>
-                            Raising closeness to the power of 4 means nothing happens for most of the fall, then the stretch arrives suddenly at the very end.
-                            He grows longer (y) and thinner (x and z) at the same time.
-                        </p>
-<pre class="code-snippet"><code>const stretch = Math.pow(closeness, 4);
-player.scaling.set(1 - 0.35 * stretch, 1 + 1.5 * stretch, 1 - 0.35 * stretch);</code></pre>
-                        <p class="small">Reference: <a href="https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/" target="_blank" rel="noopener">NASA: What Happens When Something Gets "Too Close" to a Black Hole?</a></p>
-
-                        <h3 class="h5 mt-4">f) Scene B's story as a "state machine"</h3>
-                        <p>
-                            Scene B is always in exactly one <strong>state</strong>, and each frame only runs the code for that state.
-                            This keeps the sequence in order and stops things overlapping (for example, the door can't open twice).
-                        </p>
-<pre class="code-snippet"><code>// "free" → "pulled" → "opening" → "flash" → "end"
-if (state === "free") {
-    freeTimer -= delta;
-    if (freeTimer &lt;= 0) startPull();          // EVENT: time's up
-}
-if (state === "free" || state === "pulled") {
-    if (distance &lt; openDistance) openDoor();  // EVENT: close enough
-}</code></pre>
-
-                        <h3 class="h5 mt-4">g) The door hinge and "smoothstep"</h3>
-                        <p>
-                            The door is a child of an empty "hinge" node placed at its left edge, so rotating the hinge swings the door like a real one.
-                            Smoothstep turns a straight 0-to-1 progress into a curve that starts slow, speeds up and slows down again, which makes the door feel heavy.
-                        </p>
-<pre class="code-snippet"><code>hinge.position = new BABYLON.Vector3(-doorWidth / 2, 0, doorDistance);
-door.parent = hinge;
-door.position.x = doorWidth / 2;            // the door's left edge sits on the hinge
-
-const eased = progress * progress * (3 - 2 * progress);   // smoothstep
-hinge.rotation.y = openAngle * eased;
-glowMat.emissiveTexture.level = 1.4 + 2.6 * eased;        // the light grows</code></pre>
-                        <p class="small">
-                            References:
-                            <a href="https://en.wikipedia.org/wiki/Smoothstep" target="_blank" rel="noopener">Wikipedia: Smoothstep</a> ·
-                            <a href="https://registry.khronos.org/OpenGL-Refpages/es3/html/smoothstep.xhtml" target="_blank" rel="noopener">Khronos: GLSL smoothstep</a>
-                        </p>
-
-                        <h3 class="h5 mt-4">h) Jetpack movement relative to the camera</h3>
-                        <p>
-                            The keys push in directions taken from the camera, so "forward" always means "where I'm looking".
-                            Velocity is kept between frames, which gives a floaty, zero-gravity feel. A small drag slowly brings the astronaut to a stop.
-                        </p>
-<pre class="code-snippet"><code>const forward = camera.getDirection(BABYLON.Axis.Z);
-const right = camera.getDirection(BABYLON.Axis.X);
-if (keys["Space"]) thrust.addInPlace(forward);
-if (keys["KeyD"]) thrust.addInPlace(right);
-
-velocity.addInPlace(thrust.normalize().scale(thrustPower * delta));
-velocity.scaleInPlace(1 - 0.5 * delta);      // the suit's stabilisers
-player.position.addInPlace(velocity.scale(delta));</code></pre>
-                        <p class="small">Reference: <a href="https://doc.babylonjs.com/features/featuresDeepDive/cameras/camera_introduction#arc-rotate-camera" target="_blank" rel="noopener">Babylon.js: Camera Introduction (Arc Rotate Camera)</a></p>
-
-                        <h3 class="h5 mt-4">i) Sound made from code</h3>
-                        <p>
-                            There are no sound files. Every sound is built with the Web Audio API from two ingredients:
-                            <strong>oscillators</strong> (pure tones) and <strong>noise</strong> (random hiss), shaped by filters and volume curves.
-                            A heavy breath, for example, is two layers of filtered hiss. The filter's pitch rises on the way in and falls on the way out,
-                            which is what makes it sound like breathing rather than static.
-                        </p>
-<pre class="code-snippet"><code>filter.type = "bandpass";
-filter.frequency.linearRampToValueAtTime(frequency * 1.3, now + inhaleTime);  // breathing in
-filter.frequency.linearRampToValueAtTime(frequency * 0.75, end);             // breathing out
-
-gain.gain.linearRampToValueAtTime(level * 0.9, now + inhaleTime);            // gasp
-gain.gain.linearRampToValueAtTime(level * 0.15, now + inhaleTime + 0.1);     // the catch</code></pre>
-                        <p class="small">
-                            References:
-                            <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener">MDN: Web Audio API</a> ·
-                            <a href="https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode" target="_blank" rel="noopener">OscillatorNode</a> ·
-                            <a href="https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode" target="_blank" rel="noopener">BiquadFilterNode</a> ·
-                            <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay" target="_blank" rel="noopener">Autoplay guide</a> (why sound starts on a click)
-                        </p>
-
-                        <h3 class="h5 mt-4">j) Reusing the Scene 2 astronaut, with moving joints</h3>
-                        <p>
-                            In Scene 2 the arms are capsules tilted at an angle. To make them swing, each arm now hangs from a pivot at the shoulder.
-                            I worked out where the top of the arm was using trigonometry, so at rest it sits exactly where it did in Scene 2.
-                        </p>
-<pre class="code-snippet"><code>// Scene 2: arm centre at (0.75, 0.05), tilted 0.35 radians, 1.4 long
-// Top of the arm = centre + half its length along the tilted direction:
-//   x = 0.75 - 0.7 × sin(0.35) ≈ 0.51
-//   y = 0.05 + 0.7 × cos(0.35) ≈ 0.71
-shoulder.position = new BABYLON.Vector3(0.51 * side, 0.71, 0);
-shoulder.rotation.z = 0.35 * side;
-arm.position.y = -0.7;              // hang the arm below the joint</code></pre>
-
-                        <h3 class="h5 mt-4">k) Textures painted with code</h3>
-                        <p>
-                            The starfield, TON 618's disk and the door's glow are all drawn on an HTML canvas, then handed to Babylon as textures.
-                            The door's glow is a white doorway drawn three times with different blur amounts, which builds up a soft halo.
-                        </p>
-<pre class="code-snippet"><code>paint.fillStyle = "#ffffff";
-paint.shadowColor = "rgba(255, 215, 160, 1)";
-[120, 60, 25].forEach(blur =&gt; {
-    paint.shadowBlur = blur;
-    paint.fillRect(x, y, doorW, doorH);
-});</code></pre>
-                        <p class="small">
-                            References:
-                            <a href="https://doc.babylonjs.com/features/featuresDeepDive/materials/using/dynamicTexture" target="_blank" rel="noopener">Babylon.js: Dynamic Textures</a> ·
-                            <a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/createRadialGradient" target="_blank" rel="noopener">MDN: createRadialGradient</a> ·
-                            <a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowBlur" target="_blank" rel="noopener">MDN: shadowBlur</a>
-                        </p>
+                        <!-- Optional 4th snippet: copy one of the blocks above and paste it here -->
                     </div>
                 </div>
             </div>
 
-            <!-- 4. CODE STRUCTURE -->
-            <div class="accordion-item">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#structure" aria-expanded="false" aria-controls="structure">
-                        4 · Code structure
-                    </button>
-                </h2>
-                <div id="structure" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
-                    <div class="accordion-body">
-                        <p>Everything for Element 5 lives in <code>scenes/scene5.js</code>, organised top to bottom like this:</p>
-<pre class="code-snippet"><code>scene5.js
-├── Setup            canvas, engine, shared settings (TON 618's size and position, HUD colours)
-├── Audio            startAudio, beep, noiseBurst, breath, heavyBreath, swell, hum, drone
-├── Shared helpers   starfield, materials, follow camera, astronaut, shuttle,
-│                    debris, HUD text, buttons, fader, clock formatting
-├── Lensing shader   GLSL code stored in BABYLON.Effect.ShadersStore
-├── createFallScene(onCross)      → Scene A, returns { scene, camera, enter }
-├── createDoorScene(onReturn)     → Scene B, returns { scene, camera, enter }
-└── Scene manager    activate(), build both scenes, render loop, resize</code></pre>
-
-                        <h3 class="h5 mt-4">Why it's built this way</h3>
-                        <ul>
-                            <li><strong>Shared helpers are written once and used by both scenes.</strong> The astronaut, camera, buttons and fader are all the same code, so the two scenes match and there's less to go wrong.</li>
-                            <li><strong>Each scene is a function that returns the same three things:</strong> its scene, its camera, and an <code>enter()</code> function. The scene manager doesn't need to know anything else about them.</li>
-                            <li><strong>Scenes never call each other directly.</strong> They're handed a callback (<code>onCross</code>, <code>onReturn</code>), which keeps them independent.</li>
-                            <li><strong>Every scene can reset itself.</strong> <code>enter()</code> puts everything back to the start, so the player can FALL AGAIN as many times as they like.</li>
-                            <li><strong>Settings sit at the top of each scene</strong> (door distance, timer length, jetpack power, breathing volume), so tuning doesn't mean hunting through the code.</li>
-                        </ul>
-
-                        <h3 class="h5 mt-4">How the page loads it</h3>
-                        <p><code>element5.html</code> loads the scripts in order, because each one depends on the one before:</p>
-                        <ol>
-                            <li><code>script.js</code>: the site's navigation, back-to-top button and scroll lock over the scene</li>
-                            <li>Bootstrap: the CSS framework's interactive parts</li>
-                            <li><code>babylon.js</code>: the 3D engine</li>
-                            <li><code>babylon.gui.min.js</code>: Babylon's GUI (the HUD and buttons)</li>
-                            <li><code>scenes/scene5.js</code>: my scene</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 5. THE SCIENCE -->
-            <div class="accordion-item">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#science" aria-expanded="false" aria-controls="science">
-                        5 · The science behind it
-                    </button>
-                </h2>
-                <div id="science" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
-                    <div class="accordion-body">
-                        <p>Every effect in Scene A is based on something real about black holes. Where I bent the rules, it was on purpose.</p>
-                        <ul>
-                            <li><strong>The event horizon.</strong> The point of no return. Not even light can escape from inside it, which is why the signal is lost and the HUD goes dark. (<a href="https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/" target="_blank" rel="noopener">NASA</a>)</li>
-                            <li><strong>Time dilation.</strong> Strong gravity slows time. The astronaut wouldn't feel his own clock slow down. It's Mission Control, watching from far away, who sees him slow and freeze. That's why the COMMS messages say <em>"from here, you look frozen"</em> and <em>"to us, you'll never quite reach it."</em> The HUD's "time rate" shows his time compared with theirs. (<a href="https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/" target="_blank" rel="noopener">NASA</a>)</li>
-                            <li><strong>Redshift.</strong> Light climbing out of strong gravity loses energy and is stretched into longer, redder waves. The red overlay grows as he gets closer.</li>
-                            <li><strong>Gravitational lensing.</strong> Gravity bends light, so stars behind the black hole appear warped around it. My shader recreates this, and the bright ring around TON 618 is the back of its disk, bent over the top. (<a href="https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubbles-gravitational-lenses/" target="_blank" rel="noopener">NASA: Hubble's Gravitational Lenses</a>)</li>
-                            <li><strong>Spaghettification.</strong> Gravity pulls harder on the nearer end of an object, stretching it. <em>Artistic licence:</em> for a black hole as enormous as TON 618, this stretching would actually be weak at the horizon, and you could cross it in one piece. As NASA's Jeremy Schnittman puts it, <em>"if you have the choice, you want to fall into a supermassive black hole."</em> I kept the stretch because it shows the idea clearly and makes the final moments more dramatic. (<a href="https://science.nasa.gov/universe/black-holes/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/" target="_blank" rel="noopener">NASA: Black Hole Visualization Takes Viewers Beyond the Brink</a>)</li>
-                            <li><strong>Inside the horizon.</strong> Inside a black hole, falling inwards becomes as unavoidable as moving forward in time. Every path leads deeper. That's the idea behind Scene B: the player gets a little freedom, but in the end gravity returns and every route leads to the door.</li>
-                            <li><strong>The unknown.</strong> No one knows what is really beyond a black hole, which is why the ending asks questions instead of giving answers. "Do we see in five dimensions?" is a nod to the tesseract in <a href="https://en.wikipedia.org/wiki/Interstellar_(film)" target="_blank" rel="noopener"><em>Interstellar</em></a>.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 6. ASSETS AND SOURCES -->
+            <!-- ========== 4. ASSETS AND SOURCES ========== -->
             <div class="accordion-item">
                 <h2 class="accordion-header">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#assets" aria-expanded="false" aria-controls="assets">
-                        6 · Assets and sources
+                        4 · Assets and sources
                     </button>
                 </h2>
                 <div id="assets" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
                     <div class="accordion-body">
-                        <p>
-                            Every texture, model and sound in Element 5 is <strong>generated by code</strong>.
-                            No images, models or audio files are downloaded, so the scene has no third-party assets to licence.
-                        </p>
+                        <p>[One sentence: how were the textures and sounds made?]</p>
+
                         <div class="table-responsive">
                             <table class="table table-dark table-striped align-middle">
                                 <thead>
-                                    <tr><th>Asset</th><th>How it was made</th><th>Source</th></tr>
+                                    <tr><th>What</th><th>Used for</th><th>Source</th></tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>Starfield and skybox</td><td>Painted on an HTML canvas (nebulae and thousands of stars) and wrapped into a 360° skybox</td><td>My own code</td></tr>
-                                    <tr><td>TON 618's disk and ring</td><td>Painted with gradients and arcs onto a Babylon DynamicTexture</td><td>My own code (from Scene 2)</td></tr>
-                                    <tr><td>The door's glow</td><td>A white doorway drawn three times with different blur amounts</td><td>My own code</td></tr>
-                                    <tr><td>Astronaut and shuttle</td><td>Built from Babylon's basic shapes (capsules, spheres, boxes, cylinders)</td><td>My own code (from Scene 2)</td></tr>
-                                    <tr><td>Debris</td><td>Babylon polyhedra (rocks) and thin boxes (hull panels)</td><td>My own code</td></tr>
-                                    <tr><td>All sound</td><td>Synthesised live with the Web Audio API: hum, chord, beeps, radio crackle, breathing, door groan</td><td>My own code</td></tr>
-                                    <tr><td>Lensing shader</td><td>Written in GLSL. The Babylon.js Lens demo was used as a reference for how lensing post-processes work</td><td>My own code. Reference: <a href="https://www.babylonjs.com/Demos/Lens/source/" target="_blank" rel="noopener">Babylon.js Lens demo</a></td></tr>
-                                    <tr><td>Babylon.js and Babylon GUI</td><td>3D engine and in-scene interface</td><td><a href="https://www.babylonjs.com/" target="_blank" rel="noopener">babylonjs.com</a> (Apache 2.0 licence)</td></tr>
-                                    <tr><td>Bootstrap 5.3.3</td><td>CSS framework for the website</td><td><a href="https://getbootstrap.com/" target="_blank" rel="noopener">getbootstrap.com</a> (MIT licence)</td></tr>
-                                    <tr><td>Inter font</td><td>The website's typeface</td><td><a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener">Google Fonts</a> (SIL Open Font Licence)</td></tr>
-                                    <tr><td>Visual inspiration</td><td>TON 618's look is inspired by Gargantua, the black hole in <em>Interstellar</em> (2014, dir. Christopher Nolan)</td><td>Inspiration only: nothing copied</td></tr>
-                                    <tr><td>AI assistance</td><td>Claude (Anthropic) was used as a coding assistant and tutor: planning, explaining techniques, writing and debugging code. I directed the design, tested every change and requested the creative changes.</td><td><a href="https://www.anthropic.com/claude" target="_blank" rel="noopener">anthropic.com</a></td></tr>
+                                    <tr><td>Babylon.js</td><td>[used for…]</td><td><a href="https://www.babylonjs.com/" target="_blank" rel="noopener">babylonjs.com</a></td></tr>
+                                    <tr><td>Bootstrap 5.3.3</td><td>[used for…]</td><td><a href="https://getbootstrap.com/" target="_blank" rel="noopener">getbootstrap.com</a></td></tr>
+                                    <tr><td>Inter font</td><td>[used for…]</td><td><a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener">Google Fonts</a></td></tr>
+                                    <!-- Add a row for anything else you used -->
                                 </tbody>
                             </table>
                         </div>
 
-                        <h3 class="h5 mt-4">References</h3>
-
-                        <p class="mb-1"><strong>Babylon.js</strong></p>
+                        <h3 class="h5 mt-3">References</h3>
+                        <!-- 3–5 links you actually used. Copy the line below for each one. -->
                         <ul>
-                            <li><a href="https://doc.babylonjs.com/" target="_blank" rel="noopener">Babylon.js documentation</a> (home)</li>
-                            <li><a href="https://doc.babylonjs.com/features/featuresDeepDive/scene/multiScenes" target="_blank" rel="noopener">Using Multiple Scenes</a></li>
-                            <li><a href="https://doc.babylonjs.com/features/featuresDeepDive/cameras/camera_introduction#arc-rotate-camera" target="_blank" rel="noopener">Camera Introduction: Arc Rotate Camera</a></li>
-                            <li><a href="https://doc.babylonjs.com/features/featuresDeepDive/gui/gui" target="_blank" rel="noopener">The Babylon GUI</a></li>
-                            <li><a href="https://doc.babylonjs.com/features/featuresDeepDive/postProcesses/defaultRenderingPipeline" target="_blank" rel="noopener">Using the Default Rendering Pipeline</a></li>
-                            <li><a href="https://doc.babylonjs.com/features/featuresDeepDive/postProcesses/usePostProcesses" target="_blank" rel="noopener">How to Use Post Processes</a></li>
-                            <li><a href="https://doc.babylonjs.com/features/featuresDeepDive/materials/using/dynamicTexture" target="_blank" rel="noopener">Dynamic Textures</a></li>
-                            <li><a href="https://www.babylonjs.com/Demos/Lens/source/" target="_blank" rel="noopener">Lens demo (source)</a> · <a href="https://www.babylonjs.com/Demos/CustomShader/source/" target="_blank" rel="noopener">Custom Shader demo (source)</a></li>
+                            <li><a href="[web address]" target="_blank" rel="noopener">[Page title]</a></li>
                         </ul>
 
-                        <p class="mb-1"><strong>Web Audio and Canvas (MDN)</strong></p>
-                        <ul>
-                            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener">Web Audio API</a></li>
-                            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode" target="_blank" rel="noopener">OscillatorNode</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode" target="_blank" rel="noopener">BiquadFilterNode</a></li>
-                            <li><a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay" target="_blank" rel="noopener">Autoplay guide for media and Web Audio APIs</a></li>
-                            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/createRadialGradient" target="_blank" rel="noopener">createRadialGradient</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowBlur" target="_blank" rel="noopener">shadowBlur</a></li>
-                        </ul>
-
-                        <p class="mb-1"><strong>Bootstrap</strong></p>
-                        <ul>
-                            <li><a href="https://getbootstrap.com/docs/5.3/components/accordion/" target="_blank" rel="noopener">Accordion</a></li>
-                            <li><a href="https://getbootstrap.com/docs/5.3/customize/color-modes/" target="_blank" rel="noopener">Color modes</a> (the dark accordion on this page)</li>
-                        </ul>
-
-                        <p class="mb-1"><strong>Maths</strong></p>
-                        <ul>
-                            <li><a href="https://en.wikipedia.org/wiki/Smoothstep" target="_blank" rel="noopener">Smoothstep (Wikipedia)</a> · <a href="https://registry.khronos.org/OpenGL-Refpages/es3/html/smoothstep.xhtml" target="_blank" rel="noopener">GLSL smoothstep (Khronos)</a></li>
-                        </ul>
-
-                        <p class="mb-1"><strong>Science</strong></p>
-                        <ul>
-                            <li><a href="https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/" target="_blank" rel="noopener">NASA: What Happens When Something Gets "Too Close" to a Black Hole?</a></li>
-                            <li><a href="https://science.nasa.gov/universe/black-holes/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/" target="_blank" rel="noopener">NASA: New Black Hole Visualization Takes Viewers Beyond the Brink</a></li>
-                            <li><a href="https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubbles-gravitational-lenses/" target="_blank" rel="noopener">NASA: Hubble's Gravitational Lenses</a></li>
-                            <li><a href="https://en.wikipedia.org/wiki/TON_618" target="_blank" rel="noopener">TON 618 (Wikipedia)</a></li>
-                        </ul>
-
-                        <p class="mb-1"><strong>Inspiration</strong></p>
-                        <ul>
-                            <li><a href="https://en.wikipedia.org/wiki/Interstellar_(film)" target="_blank" rel="noopener"><em>Interstellar</em> (2014)</a></li>
-                            <li><a href="https://arxiv.org/abs/1502.03808" target="_blank" rel="noopener">James, von Tunzelmann, Franklin &amp; Thorne (2015): "Gravitational lensing by spinning black holes in astrophysics, and in the movie <em>Interstellar</em>"</a></li>
-                        </ul>
+                        <h3 class="h5 mt-3">AI declaration</h3>
+                        <!-- Word this to match what your lecturer tells you -->
+                        <p>[Your AI declaration]</p>
                     </div>
                 </div>
             </div>
 
-            <!-- 7. CREATIVE CHOICES -->
+            <!-- ========== 5. REFLECTION ========== -->
             <div class="accordion-item">
                 <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#creative" aria-expanded="false" aria-controls="creative">
-                        7 · Creative choices
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#reflection" aria-expanded="false" aria-controls="reflection">
+                        5 · Reflection
                     </button>
                 </h2>
-                <div id="creative" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
+                <div id="reflection" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
                     <div class="accordion-body">
-                        <ul>
-                            <li><strong>From greybox to finished.</strong> The whole project is one astronaut's journey. Element 5 reuses the astronaut, shuttle and TON 618 from earlier elements, so the player can see how far the same pieces have come.</li>
-                            <li><strong>Posing the unknown.</strong> Instead of inventing an answer to what's inside a black hole, the ending asks questions. A plain black door is simple, but it's unsettling: something familiar, somewhere it shouldn't be.</li>
-                            <li><strong>Darkness as a design tool.</strong> Scene B is pure black, so the door's glow and the torch beam are the only things to see. That draws the eye straight to the door.</li>
-                            <li><strong>Freedom, then no choice.</strong> The 30 seconds of free movement let the player explore, which makes the moment gravity takes control feel much stronger.</li>
-                            <li><strong>Sound tells the story.</strong> The hum deepens as time slows, the breathing stretches out, then everything cuts to silence at the crossing. In Scene B, the calm chord is broken by panicked breathing, a groaning door, one last gasp, and silence again for the ending.</li>
-                            <li><strong>Third person.</strong> I first built Scene 5 from inside the helmet. I changed it to third person so the player can see the astronaut tip over, flail and stretch, which tells the story better than a HUD alone.</li>
-                            <li><strong>An earlier idea I dropped.</strong> I first planned an "Echo" scene full of frozen copies of the astronaut. I replaced it with the door because it was simpler, clearer and more haunting.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 8. PROBLEMS I SOLVED  -->
-            <div class="accordion-item">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#problems" aria-expanded="false" aria-controls="problems">
-                        8 · Problems I solved
-                    </button>
-                </h2>
-                <div id="problems" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
-                    <div class="accordion-body">
-
-                        <h3 class="h5">The buttons didn't work</h3>
-                        <p>
-                            <strong>Problem:</strong> none of the HUD buttons responded to clicks.<br>
-                            <strong>Cause:</strong> the full-screen fader sits on top of everything. Even when completely see-through, the GUI still counted it as the thing being clicked, so the buttons underneath never heard the click.<br>
-                            <strong>Fix:</strong> setting <code>isHitTestVisible = false</code> on every full-screen layer (the fader and the redshift overlay) so clicks pass straight through.
-                        </p>
-
-                        <h3 class="h5 mt-4">The camera wouldn't follow the astronaut</h3>
-                        <p>
-                            <strong>Problem:</strong> moving the camera's target made the camera stay put and swing its angle instead of following.<br>
-                            <strong>Fix:</strong> <code>camera.setTarget(target, false, false, true)</code>. The last <code>true</code> tells Babylon to keep the camera's angle and distance, so it moves <em>with</em> the target.
-                        </p>
-
-                        <h3 class="h5 mt-4">No sound on load</h3>
-                        <p>
-                            <strong>Problem:</strong> browsers block sound until the user interacts with the page.<br>
-                            <strong>Fix:</strong> the audio engine is started inside the BEGIN THE FALL button's click, which also works as a natural title screen.
-                            (<a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay" target="_blank" rel="noopener">MDN: Autoplay guide</a>)
-                        </p>
-
-                        <h3 class="h5 mt-4">Keys "stuck" after switching scenes</h3>
-                        <p>
-                            <strong>Problem:</strong> a key held during a scene switch never received its "key up", so the jetpack could keep firing.<br>
-                            <strong>Fix:</strong> <code>enter()</code> clears every remembered key when Scene B starts.
-                        </p>
-
-                        <h3 class="h5 mt-4">The astronaut didn't match Scene 2</h3>
-                        <p>
-                            <strong>Problem:</strong> Scene 5's astronaut had been rebuilt separately, so he looked different.<br>
-                            <strong>Fix:</strong> I copied the Scene 2 model exactly, turned it round to face TON 618, and moved the arms and legs onto pivots (see section 3j) so they can move without changing how he looks at rest.
-                        </p>
-
-                        <h3 class="h5 mt-4">Documentation text was hard to read</h3>
-                        <p>
-                            <strong>Problem:</strong> Bootstrap's accordion uses dark text by default, which almost disappeared on the site's dark background.<br>
-                            <strong>Fix:</strong> adding <code>data-bs-theme="dark"</code> to the accordion switches just that component to Bootstrap's dark colour mode.
-                            (<a href="https://getbootstrap.com/docs/5.3/customize/color-modes/" target="_blank" rel="noopener">Bootstrap: Color modes</a>)
-                        </p>
-
-                        <h3 class="h5 mt-4">What I'd do next</h3>
-                        <ul>
-                            <li>Add particle flames to the jetpack in Scene B.</li>
-                            <li>Add a volume slider to Scene 5, like the one in Element 4.</li>
-                            <li>Explore what's beyond the door as an extra scene.</li>
-                        </ul>
+                        <!-- Around 100 words in total -->
+                        <p><strong>Creative choices:</strong> [What are you proudest of, and why?]</p>
+                        <p><strong>A problem I solved:</strong> [What went wrong, and how was it fixed?]</p>
+                        <p><strong>Next time:</strong> [One thing you'd improve.]</p>
                     </div>
                 </div>
             </div>

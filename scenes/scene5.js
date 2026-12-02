@@ -856,11 +856,11 @@ function createFallScene(onCross) {
     pipeline.chromaticAberrationEnabled = true;
     pipeline.chromaticAberration.aberrationAmount = 0;
 
-    // Our lensing shader, applied to the camera's picture every frame
+    // The lensing shader, applied to the camera's picture every frame
     const lensing = new BABYLON.PostProcess("lensing", "lensing", ["centre", "radius", "aspect", "strength"], null, 1.0, camera);
     const lensCentre = new BABYLON.Vector2(0.5, 0.5);
     let lensRadius = 0;
-    let lensStrength = 0.6;
+    let lensStrength = 0.8;
     lensing.onApply = effect => {
         effect.setFloat2("centre", lensCentre.x, lensCentre.y);
         effect.setFloat("radius", lensRadius);
@@ -888,7 +888,7 @@ function createFallScene(onCross) {
         // How big its edge looks: its real size divided by distance, compared with how much the camera can see
         const distance = towardsTON.length();
         lensRadius = (horizon / distance) / (2 * Math.tan(camera.fov / 2));
-        lensStrength = 0.6;
+        lensStrength = 0.8;
     }
 
     const ui = BABYLON.GUI.AdvancedDynamicTexture.CreateFullscreenUI("fallHUD", true, scene);
@@ -1002,9 +1002,14 @@ function createFallScene(onCross) {
         "MISSION CONTROL: ...from here, you look frozen. Your image is fading into red...",
         "MISSION CONTROL: ...we'll keep watching. To us, you'll never quite reach it."
     ];
+
+    // The comms button: when pressed, it types out the next message in the list
     let messageIndex = 0;
+    // commsBusy: a message is currently typing out, so don't start another one
     let commsBusy = false;
+    // commsTarget: the full text of the message we're typing out
     let commsTarget = "";
+    // commsShown: how many characters of the message have been typed out so far
     let commsShown = 0;
     let commsLastShown = 0;
     let commsHideTimer = 0;
@@ -1037,15 +1042,19 @@ function createFallScene(onCross) {
     startScreen.thickness = 0;
     ui.addControl(startScreen);
 
+    // The title and start button
     const startStack = new BABYLON.GUI.StackPanel("startStack");
     startScreen.addControl(startStack);
     startStack.addControl(makeText("startTitle", "FINAL APPROACH", 24, hudColour));
 
+    // The start hint: sound must be on to begin, so we tell the player to turn it on
     const startHint = makeText("startHint", "Sound on. Drag to orbit, scroll to zoom, L for the torch.", 14, "#aab4c0");
     startHint.paddingTop = "8px";
     startHint.paddingBottom = "18px";
     startStack.addControl(startHint);
 
+    // The start button: when pressed, the suit comes online and the fall begins
+    // The button is disabled until the player has clicked to start audio, because browsers block sound until the user interacts with the page.
     let suitOn = false;
     startStack.addControl(makeButton("powerButton", "BEGIN THE FALL", "200px", () => {
         startAudio();
@@ -1324,7 +1333,7 @@ function createDoorScene(onReturn) {
     pipeline.grain.animated = true;
 
 
-    // ----- THE KEYBOARD -----
+    // THE KEYBOARD 
     // Remembers which keys are held down (for the jetpack), and toggles the torch on L.
     // This only listens while this scene is active.
     const keys = {};
@@ -1338,7 +1347,7 @@ function createDoorScene(onReturn) {
     });
 
 
-    // ----- THE HUD -----
+    // THE HUD 
     const ui = BABYLON.GUI.AdvancedDynamicTexture.CreateFullscreenUI("doorHUD", true, scene);
     const LEFT = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_LEFT;
     const TOP = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_TOP;
@@ -1370,7 +1379,7 @@ function createDoorScene(onReturn) {
     controlsHint.isHitTestVisible = false;
     ui.addControl(controlsHint);
 
-    // OPEN THE DOOR: opens it from the GUI, without waiting
+    // opens it from the GUI, without waiting
     const openButton = makeButton("openButton", "OPEN THE DOOR", "200px", () => {
         openDoor();
     });
@@ -1378,7 +1387,7 @@ function createDoorScene(onReturn) {
     openButton.top = "-30px";
     ui.addControl(openButton);
 
-    // THE END screen: black, with the closing lines that fade in one by one
+    // black, with the closing lines that fade in one by one
     const endScreen = new BABYLON.GUI.Rectangle("endScreen");
     endScreen.background = "#000000";
     endScreen.thickness = 0;
@@ -1401,7 +1410,7 @@ function createDoorScene(onReturn) {
         endStack.addControl(line);
     });
 
-    // FALL AGAIN: switches back to Scene A from the GUI
+    // switches back to Scene A from the GUI
     let leaving = false;
     const fallAgainButton = makeButton("fallAgainButton", "FALL AGAIN", "200px", () => {
         if (leaving) return;
@@ -1417,7 +1426,7 @@ function createDoorScene(onReturn) {
     const fader = createFader(ui);
 
 
-    // ----- WHAT HAPPENS, IN ORDER -----
+    // WHAT HAPPENS, IN ORDER
     // "free"     → 30 seconds to fly around
     // "pulled"   → gravity returns and drags you to the door
     // "opening"  → the door swings open
@@ -1459,9 +1468,9 @@ function createDoorScene(onReturn) {
         countdownPanel.isVisible = false;
         controlsHint.isVisible = false;
         statusText.text = "";
-        swell(40, 120, openTime, 0.25);                        // a deep groan, rising
-        noiseBurst(openTime, "lowpass", 250, 0.3, false);      // a rumble underneath it
-        heavyBreath(breathVolume * 1.6, 0.4, 0.6);             // a frightened gasp as it moves
+        swell(40, 120, openTime, 0.25);
+        noiseBurst(openTime, "lowpass", 250, 0.3, false);     
+        heavyBreath(breathVolume * 1.6, 0.4, 0.6);             
         breathTimer = 0;
     }
 
@@ -1469,9 +1478,9 @@ function createDoorScene(onReturn) {
     function flash() {
         state = "flash";
         stopVoidDrone();
-        heavyBreath(breathVolume * 2, 0.35, 0.3);       // one last sharp gasp... then nothing
-        noiseBurst(2.5, "highpass", 2000, 0.35, false); // a rush of white noise
-        beep(1760, 2.5, "sine", 0.1);                    // and a high, ringing tone
+        heavyBreath(breathVolume * 2, 0.35, 0.3);
+        noiseBurst(2.5, "highpass", 2000, 0.35, false); 
+        beep(1760, 2.5, "sine", 0.1);                    
         fader.fadeTo("#ffffff", 1, 0.6, () => {
             // The screen is fully white: swap in THE END screen behind the white, then fade the white away
             endScreen.isVisible = true;
@@ -1485,6 +1494,8 @@ function createDoorScene(onReturn) {
     let time = 0;
     let chimeTimer = 0;
 
+    // The main loop: runs every frame, and updates the astronaut, the HUD, and the scene's state
+    // The astronaut can be in one of five states: free, pulled, opening, flash, or end.
     scene.onBeforeRenderObservable.add(() => {
         const delta = Math.min(engine.getDeltaTime() / 1000, 0.05);
         time += delta;
@@ -1495,7 +1506,7 @@ function createDoorScene(onReturn) {
         const distance = toDoor.length();
         const towardsDoor = toDoor.scale(1 / Math.max(distance, 0.001));
 
-        // ----- FREE: fly around with the jetpack -----
+        // fly around with the jetpack
         if (state === "free") {
             freeTimer -= delta;
 
@@ -1557,7 +1568,7 @@ function createDoorScene(onReturn) {
             if (freeTimer <= 0) startPull();
         }
 
-        // ----- PULLED: dragged towards the door, faster and faster -----
+        // dragged towards the door, faster and faster
         else if (state === "pulled") {
             pullSpeed = Math.min(pullSpeed + pullStrength * delta, maxPullSpeed);
 
