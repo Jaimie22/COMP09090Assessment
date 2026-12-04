@@ -125,7 +125,7 @@ const createScene = function () {
     torchLight.diffuse = new BABYLON.Color3(0.9, 0.95, 1);
     torchLight.intensity = 3;
     torchLight.range = 40;
-    torchLight.setEnabled(false); // starts switched off
+    torchLight.setEnabled(false); 
 
     // The faint, see-through cone of light in the air, narrow at the torch and wide far away
     const beamMat = new BABYLON.StandardMaterial("beamMat", scene);
@@ -137,8 +137,8 @@ const createScene = function () {
 
     const beamLength = 14;
     const beam = BABYLON.MeshBuilder.CreateCylinder("beam", { height: beamLength, diameterTop: 0.15, diameterBottom: 8, tessellation: 32 }, scene);
-    beam.rotation.x = -Math.PI / 2;           // lay it down so the narrow end is at the torch, pointing forwards
-    beam.position.z = beamLength / 2 + 0.3;   // push it out in front of the torch
+    beam.rotation.x = -Math.PI / 2;           
+    beam.position.z = beamLength / 2 + 0.3;   
     beam.material = beamMat;
     beam.isPickable = false;
     beam.parent = torchMount;
@@ -370,7 +370,7 @@ const createScene = function () {
     }
 
     // Makes a short clip of noise (random hiss). Noise is just random values.
-    //   crackly - true adds random pops, like a weak radio signal
+    // crackly - true adds random pops, like a weak radio signal
     function makeNoise(duration, crackly) {
         const length = Math.floor(audio.sampleRate * duration);
         const buffer = audio.createBuffer(1, length, audio.sampleRate);

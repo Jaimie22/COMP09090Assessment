@@ -75,6 +75,13 @@ a {
   letter-spacing: 0.08em;
 }
 
+/* Module details next to the logo */
+.module-info {
+    color: #8a8f98;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+}
+
 /* Makes the "618" part of the name glow in the accent colour */
 .site-navbar .navbar-brand span {
   color: var(--color-primary);

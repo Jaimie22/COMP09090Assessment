@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Documentation · TON 618</title>
+    <title>Documentation · TON 618 - COMP09090 - JavaScript Fundamentals</title>
 
     <!-- Bootstrap (the CSS framework) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -21,8 +21,6 @@
         <p class="eyebrow">Documentation</p>
         <h1>Element 5 · Event Horizon</h1>
         <p class="lead">[The documentation for Scene 5. I give an overview of the scene and its components, code snippets, and explanations. Plus the textual description of events.]</p>
-
-        <!-- data-bs-theme="dark" gives the accordion light text on the dark background -->
         <div class="accordion mt-4" id="docsAccordion" data-bs-theme="dark">
 
             <!-- 1. OVERVIEW -->
@@ -34,7 +32,6 @@
                 </h2>
                 <div id="overview" class="accordion-collapse collapse show" data-bs-parent="#docsAccordion">
                     <div class="accordion-body">
-                        <!-- Around 100 words. What's the idea behind the project? What happens in Scene 5? -->
                         <p>[My project is about exploring the concept of a black hole and its event horizon. What would happen if falling in, and survivng was possible?. Scene 5 is my original, potentially never been explored scenario.</p>
                         <p>[In scene 5, I pose that on the other side of a black hole, what if time is a place? not in any dimension? This is what I tried to create.]</p>
                     </div>
@@ -50,7 +47,6 @@
                 </h2>
                 <div id="how" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
                     <div class="accordion-body">
-                        <!-- Around 150 words. Describe each scene, then how you move between them. -->
                         <h3 class="h5">Scene A</h3>
                         <p>[In Scene A, and after experiencing the intial previous 4 elements, the player is introduced very closely to TON-618, and its event horizon. They are slowly drawn into the gravitational pull. A lensing effect is applied to simulate the warping of space-time.
                           (Code is available in section 3). When they are essentially falling in, a flash of light appears, simulating a transition of sorts.]</p>
@@ -78,9 +74,6 @@
                 </h2>
                 <div id="code" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
                     <div class="accordion-body">
-                        <!-- Pick 3 or 4 snippets. Paste 5–10 lines of your code into each <code> box. -->
-                        <!-- IMPORTANT: inside the code boxes, write < as &lt;  and > as &gt;  and & as &amp; -->
-
                         <h3 class="h5">[The Lensing Shader]</h3>
 <pre class="code-snippet"><code>[    // The lensing shader, applied to the camera's picture every frame
     const lensing = new BABYLON.PostProcess("lensing", "lensing", ["centre", "radius", "aspect", "strength"], null, 1.0, camera);
@@ -116,57 +109,55 @@
         lensRadius = (horizon / distance) / (2 * Math.tan(camera.fov / 2));
         lensStrength = 0.8;
     }]</code></pre>
-                        <p>[What does this code do, and why did I need it? I felt it necessary, as I wanted to create the visualisation of space and time warping around the black hole.
+                        <p>[What does this code do, and why did I need it? I felt it necessary, as I wanted to create the visualisation of space and time warping around the black hole. Found on the Babylon.js website.
                           when the player shakes the camera around, they will see distortion effects, specifically around the black hole itself.]</p>
 
                         <h3 class="h5 mt-4">[Time Dilation and Spaghettification]</h3>
-<pre class="code-snippet"><code>[        // Gravity tips the astronaut over head-first, and he starts to panic
-        player.rotation.x = 0.3 + 0.9 * closeness;
-        player.rotation.z = Math.sin(time * 0.3) * 0.1;
-        poseAstronaut(astronaut, time, closeness * closeness);
+        <pre class="code-snippet"><code>[        // Gravity tips the astronaut over head-first, and he starts to panic
+            player.rotation.x = 0.3 + 0.9 * closeness;
+            player.rotation.z = Math.sin(time * 0.3) * 0.1;
+            poseAstronaut(astronaut, time, closeness * closeness);
 
-        // SPAGHETTIFICATION. Right at the end, gravity pulls harder on his head than his feet,
-        // stretching him long and thin towards the black hole.
-        const stretch = Math.pow(closeness, 4);
-        player.scaling.set(1 - 0.35 * stretch, 1 + 1.5 * stretch, 1 - 0.35 * stretch);
+            // SPAGHETTIFICATION. Right at the end, gravity pulls harder on his head than his feet,
+            // stretching him long and thin towards the black hole.
+            const stretch = Math.pow(closeness, 4);
+            player.scaling.set(1 - 0.35 * stretch, 1 + 1.5 * stretch, 1 - 0.35 * stretch);
 
-        // TIME DILATION: the closer we get, the slower our clock runs compared with the outside universe.
-        // At the horizon it almost stops. (During the crossing it stops completely.)
-        const timeRate = crossing ? 0 : 1 - 0.95 * closeness * closeness;
-        missionTime += delta * timeRate;
-        clockText.text = formatClock(missionTime);
-        timeRateText.text = "TIME RATE " + Math.round(timeRate * 100) + "%";
-        timeRateText.color = timeRate < 0.5 ? warnColour : hudColour;
+            // TIME DILATION: the closer we get, the slower our clock runs compared with the outside universe.
+            // At the horizon it almost stops. (During the crossing it stops completely.)
+            const timeRate = crossing ? 0 : 1 - 0.95 * closeness * closeness;
+            missionTime += delta * timeRate;
+            clockText.text = formatClock(missionTime);
+            timeRateText.text = "TIME RATE " + Math.round(timeRate * 100) + "%";
+            timeRateText.color = timeRate < 0.5 ? warnColour : hudColour;
 
-        distanceText.text = Math.max(0, Math.round(distance * kmPerUnit)).toLocaleString() + " km";
+            distanceText.text = Math.max(0, Math.round(distance * kmPerUnit)).toLocaleString() + " km";
 
-        // The world reacts: redder light, colours splitting apart, a deeper hum
-        redshift.alpha = closeness * closeness * 0.25;
-        pipeline.chromaticAberration.aberrationAmount = closeness * closeness * 60;
-        setHumPitch(55 * (0.5 + 0.5 * timeRate));]</code></pre>
+            // The world reacts: redder light, colours splitting apart, a deeper hum
+            redshift.alpha = closeness * closeness * 0.25;
+            pipeline.chromaticAberration.aberrationAmount = closeness * closeness * 60;
+            setHumPitch(55 * (0.5 + 0.5 * timeRate));]</code></pre>
                         <p>[The time dilation and spaghettification effects are simulated by adjusting the astronaut's rotation, scaling, and the game's time rate based on their proximity to the black hole.
                           The theory that currently circulates, is that when an object crosses the event horizon of a black hole, it experiences extreme tidal forces that stretch it into a long, thin shape, a process known as spaghettification. At the same time, time dilation occurs, causing time to pass more slowly for the object compared to an outside observer.]</p>
 
                         <h3 class="h5 mt-4">[Scene Activation]</h3>
-<pre class="code-snippet"><code>[function activate(next, previous) {
-    if (previous) {
-        previous.scene.detachControl();
-        previous.camera.detachControl();
-    }
-    next.scene.attachControl();
-    next.camera.attachControl(canvas, true);
-    activeScene = next.scene;
-    next.enter();
-}]</code></pre>
+                        <pre class="code-snippet"><code>[function activate(next, previous) {
+                            if (previous) {
+                            previous.scene.detachControl();
+                            previous.camera.detachControl();
+                            }
+                            next.scene.attachControl();
+                            next.camera.attachControl(canvas, true);
+                            activeScene = next.scene;
+                            next.enter();
+                            }]</code></pre>
                         <p>[What does this code do, and why did you need it? So, this may appear a simple function, but it's crucial for managing the transition between different scenes in the game.
                           What makes this unique is that it ensures a smooth and seamless transition between scenes, as both are running at the same time. this helps maintain the game's immersion and prevent any disruption to the player's experience.]</p>
-
-                        <!-- Optional 4th snippet: copy one of the blocks above and paste it here -->
                     </div>
                 </div>
             </div>
 
-            <!-- ========== 4. ASSETS AND SOURCES ========== -->
+            <!-- 4. ASSETS AND SOURCES -->
             <div class="accordion-item">
                 <h2 class="accordion-header">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#assets" aria-expanded="false" aria-controls="assets">
@@ -183,28 +174,31 @@
                                     <tr><th>What</th><th>Used for</th><th>Source</th></tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>Babylon.js</td><td>[used for…]</td><td><a href="https://www.babylonjs.com/" target="_blank" rel="noopener">babylonjs.com</a></td></tr>
-                                    <tr><td>Bootstrap 5.3.3</td><td>[used for…]</td><td><a href="https://getbootstrap.com/" target="_blank" rel="noopener">getbootstrap.com</a></td></tr>
-                                    <tr><td>Inter font</td><td>[used for…]</td><td><a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener">Google Fonts</a></td></tr>
-                                    <!-- Add a row for anything else you used -->
+                                    <tr><td>Babylon.js</td><td>[Creating each 3D scene, as well as the astronaut, and TON-618]</td><td><a href="https://www.babylonjs.com/" target="_blank" rel="noopener">babylonjs.com</a></td></tr>
+                                    <tr><td>Bootstrap 5.3.3</td><td>[Bootstrap was used to provide the framework for the UI.]</td><td><a href="https://getbootstrap.com/" target="_blank" rel="noopener">getbootstrap.com</a></td></tr>
+                                    <tr><td>Inter font</td><td>[used for the UI text]</td><td><a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener">Google Fonts</a></td></tr>
+                                    <tr><td>Howler.js</td><td>[used for the built in Audio]</td><td><a href="https://howlerjs.com/" target="_blank" rel="noopener">howlerjs.com</a></td></tr>
                                 </tbody>
                             </table>
                         </div>
 
                         <h3 class="h5 mt-3">References</h3>
-                        <!-- 3–5 links you actually used. Copy the line below for each one. -->
                         <ul>
-                            <li><a href="[web address]" target="_blank" rel="noopener">[Page title]</a></li>
+                            <h1 class="h6">Click on one of the links below to view the documentation:</h1>
+                            <li><a href="https://doc.babylonjs.com/features/featuresDeepDive/mesh/creation/set/torus/" target="_blank" rel="noopener">[Creating a Torus]</a></li>
+                            <li><a href="https://doc.babylonjs.com/features/featuresDeepDive/mesh/creation/set/sphere/" target="_blank" rel="noopener">[Creating a Sphere]</a></li>
+                            <li><a href="https://doc.babylonjs.com/features/featuresDeepDive/environment/lenseFlare/" target="_blank" rel="noopener">[Creating a Lens Flare]</a></li>
+                            <li><a href="https://doc.babylonjs.com/guidedLearning/createAGame/gameGUI/" target="_blank" rel="noopener">[Creating a Game GUI]</a></li>
+                            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener">[Creating a Web Audio API implementation]</a></li>
                         </ul>
 
                         <h3 class="h5 mt-3">AI declaration</h3>
-                        <!-- Word this to match what your lecturer tells you -->
-                        <p>[Your AI declaration]</p>
+                        <img src="assets/AIDeclaration.png" alt="My AI declaration for this assessment" class="img-fluid rounded border mt-2">                       
                     </div>
                 </div>
             </div>
 
-            <!-- ========== 5. REFLECTION ========== -->
+            <!-- 5. REFLECTION -->
             <div class="accordion-item">
                 <h2 class="accordion-header">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#reflection" aria-expanded="false" aria-controls="reflection">
@@ -213,10 +207,9 @@
                 </h2>
                 <div id="reflection" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
                     <div class="accordion-body">
-                        <!-- Around 100 words in total -->
-                        <p><strong>Creative choices:</strong> [What are you proudest of, and why?]</p>
-                        <p><strong>A problem I solved:</strong> [What went wrong, and how was it fixed?]</p>
-                        <p><strong>Next time:</strong> [One thing you'd improve.]</p>
+                        <p><strong>Creative choices:</strong> [Im really happy with how TON 618 turned out! I like that addding the lensing effect really brought the black hole to life. And as you get closer, the lensing becomes more pronounced, creating a mesmerizing effect, warping effect.]</p>
+                        <p><strong>A problem I solved:</strong> [I had trouble getting the lensing effect to look realistic, but I managed to improve it by adjusting the gradient stops and the overall size of the effect.]</p>
+                        <p><strong>Next time:</strong> [I would like to explore more advanced lighting techniques to enhance the visual appeal of the black hole and its surroundings.]</p>
                     </div>
                 </div>
             </div>

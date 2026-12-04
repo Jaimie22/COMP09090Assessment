@@ -35,7 +35,7 @@ const onElementPage = elementPages.some(page => page.file === currentPage);
 const navHTML = `
 <nav class="navbar navbar-expand-lg fixed-top site-navbar" data-bs-theme="dark" aria-label="Main navigation">
   <div class="container">
-    <a class="navbar-brand" href="index.html">TON <span>618</span></a>
+        <span class="module-info d-none d-lg-inline">COMP09090 · JavaScript Fundamentals · Jaimie Neilson · B01831071</span>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
       <span class="navbar-toggler-icon"></span>
@@ -66,7 +66,6 @@ if (navSlot) {
 
 
 // 2. BACK TO TOP BUTTON 
-
 // Create the button and add it to the page
 const backToTop = document.createElement("button");
 backToTop.className = "back-to-top";
